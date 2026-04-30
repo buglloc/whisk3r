@@ -1,0 +1,93 @@
+menu "Whisk3r Configuration"
+    menu "BLE"
+        config WHISK_BLE_TARGET_DEVICE_NAME
+            string "Target BLE keyboard name"
+            default "NuPhy Halo75 V2-1"
+            help
+                BLE HID device name to search for and connect to.
+
+        config WHISK_BLE_SCAN_DURATION_SECONDS
+            int "BLE scan duration (seconds)"
+            range 1 30
+            default 5
+            help
+                Number of seconds per BLE scan attempt.
+
+        config WHISK_BLE_SCAN_RETRY_DELAY_MS
+            int "BLE scan retry delay (ms)"
+            range 100 30000
+            default 2000
+            help
+                How long to wait before retrying a BLE scan after a failed attempt.
+
+        config WHISK_BLE_GAP_CALLBACK_TIMEOUT_MS
+            int "BLE GAP callback timeout (ms)"
+            range 100 30000
+            default 5000
+            help
+                Maximum time to wait for BLE GAP callbacks before aborting a scan attempt.
+    endmenu
+
+    menu "YubiKey Touch"
+        config WHISK_YK_TOUCH_GPIO
+            int "YubiKey touch GPIO"
+            range 0 48
+            default 1
+            help
+                GPIO used to trigger the YubiKey touch actuator.
+
+    endmenu
+
+    menu "YubiKey LED Sensor"
+        config WHISK_YK_LED_SENSOR_GPIO
+            int "YubiKey LED ADC GPIO"
+            range 0 48
+            default 4
+            help
+                ADC-capable GPIO connected to the YubiKey LED light sensor output.
+
+        config WHISK_YK_LED_SENSOR_ON_THRESHOLD
+            int "YubiKey LED on threshold"
+            range 0 4095
+            default 100
+            help
+                Raw ADC value at or above which the YubiKey LED is considered on.
+
+        config WHISK_YK_LED_SENSOR_OFF_THRESHOLD
+            int "YubiKey LED off threshold"
+            range 0 4095
+            default 50
+            help
+                Raw ADC value at or below which the YubiKey LED is considered off.
+
+        config WHISK_YK_LED_SENSOR_SAMPLE_RATE_HZ
+            int "ADC continuous sample rate (Hz)"
+            range SOC_ADC_SAMPLE_FREQ_THRES_LOW SOC_ADC_SAMPLE_FREQ_THRES_HIGH
+            default 20000
+            help
+                ADC continuous mode sample rate for the YubiKey LED light sensor.
+
+        config WHISK_YK_LED_SENSOR_READ_BUFFER_SAMPLES
+            int "ADC continuous read buffer (samples)"
+            range 1 1024
+            default 64
+            help
+                Number of ADC samples per continuous conversion frame.
+    endmenu
+
+    menu "LED Strip"
+        config WHISK_LED_STRIP_GPIO
+            int "WS2812B data GPIO"
+            range 0 48
+            default 8
+            help
+                GPIO connected to the WS2812B LED strip data input.
+
+        config WHISK_LED_STRIP_BRIGHTNESS
+            int "WS2812B brightness"
+            range 1 255
+            default 48
+            help
+                Global brightness limiter for the WS2812B LEDs.
+    endmenu
+endmenu

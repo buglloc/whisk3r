@@ -1,0 +1,7 @@
+menu "YubiKey LED Sensor"
+    config WHISK_YK_LED_SENSOR_DEBUG_ADC_CHANGES
+        bool "Log ADC value changes"
+        default n
+        help
+            Print every raw ADC value change observed while sampling the YubiKey LED.
+endmenu
