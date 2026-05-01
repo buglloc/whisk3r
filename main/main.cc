@@ -90,14 +90,7 @@ void OnYkLedEvent(void *, esp_event_base_t, const int32_t id, void *event_data)
 
   const auto &data = *static_cast<YkLedEventData *>(event_data);
   const auto event = static_cast<YkLedEvent>(id);
-  switch (event) {
-  case YkLedEvent::kLedOn:
-    led_effect_controller.OnYkLedChanged(data);
-    break;
-  case YkLedEvent::kLedOff:
-    led_effect_controller.OnYkLedChanged(data);
-    break;
-  }
+  led_effect_controller.OnYkLedChanged(event == YkLedEvent::kLedOn);
 
   ESP_LOGI(kTag, "YubiKey LED event: state=%s raw=%d", YkLedEventName(event), data.raw);
 }

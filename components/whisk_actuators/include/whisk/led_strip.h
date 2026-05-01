@@ -21,9 +21,10 @@ struct LedStripConfig
 
 enum class LedEffect : uint8_t
 {
-  kIdle = 0,
-  kSplitTone,
-  kColorPulse,
+  kNone = 0,
+  kIdle,
+  kYkLed,
+  kTouch,
   kFire,
 };
 
@@ -55,8 +56,8 @@ private:
   esp_err_t StartTicker(uint32_t interval_ms);
   void RenderFrame();
   void RenderIdle();
-  void RenderSplitTone();
-  void RenderColorPulse();
+  void RenderYkLed();
+  void RenderTouch();
   void RenderFire();
   bool IsAnimated(LedEffect effect) const;
   esp_err_t Flush();

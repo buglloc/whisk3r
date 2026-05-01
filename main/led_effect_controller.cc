@@ -24,7 +24,7 @@ esp_err_t LedEffectController::Initialize()
   return ESP_OK;
 }
 
-void LedEffectController::OnYkLedChanged(const YkLedEventData &data)
+void LedEffectController::OnYkLedChanged(const bool active)
 {
   std::lock_guard<std::mutex> lock(mutex_);
   if (!initialized_) {
@@ -32,7 +32,7 @@ void LedEffectController::OnYkLedChanged(const YkLedEventData &data)
     return;
   }
 
-  yk_led_active_ = data.led_on;
+  yk_led_active_ = active;
   ApplyLocked();
 }
 
@@ -44,7 +44,7 @@ void LedEffectController::OnTouchChanged(const bool active)
     return;
   }
 
-  touch_animation_active_ = active;
+  touch_active_ = active;
   ApplyLocked();
 }
 
@@ -80,12 +80,13 @@ void LedEffectController::ApplyLocked()
   LedEffect next_effect = LedEffect::kIdle;
   if (in_fire_active_) {
     next_effect = LedEffect::kFire;
-  } else if (touch_animation_active_) {
-    next_effect = LedEffect::kColorPulse;
+  } else if (touch_active_) {
+    next_effect = LedEffect::kTouch;
   } else if (yk_led_active_) {
-    next_effect = LedEffect::kSplitTone;
+    next_effect = LedEffect::kYkLed;
   }
-  if (effect_applied_ && next_effect == current_effect_) {
+
+  if (next_effect == current_effect_) {
     return;
   }
 
@@ -96,7 +97,6 @@ void LedEffectController::ApplyLocked()
   }
 
   current_effect_ = next_effect;
-  effect_applied_ = true;
 }
 
 } // namespace WHISK

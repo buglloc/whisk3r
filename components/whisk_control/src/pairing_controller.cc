@@ -44,15 +44,15 @@ PairingStatusSnapshot PairingController::GetStatusSnapshot() const
 {
   std::lock_guard<std::mutex> lock(mutex_);
   return PairingStatusSnapshot{
-    .target_device_name = target_device_name_,
-    .pairing_mode_enabled = pairing_mode_enabled_,
-    .trusted_device_configured = trusted_device_configured_,
-    .trusted_device_name = trusted_device_name_,
-    .trusted_bda = trusted_bda_,
-    .trusted_addr_type = trusted_addr_type_,
-    .connected = connected_,
-    .connected_device_name = connected_device_name_,
-    .connected_bda = connected_bda_,
+      .target_device_name = target_device_name_,
+      .pairing_mode_enabled = pairing_mode_enabled_,
+      .trusted_device_configured = trusted_device_configured_,
+      .trusted_device_name = trusted_device_name_,
+      .trusted_bda = trusted_bda_,
+      .trusted_addr_type = trusted_addr_type_,
+      .connected = connected_,
+      .connected_device_name = connected_device_name_,
+      .connected_bda = connected_bda_,
   };
 }
 

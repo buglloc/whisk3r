@@ -81,7 +81,7 @@ uint8_t SectionProgress(const CatPixel &pixel)
   return static_cast<uint8_t>(static_cast<uint16_t>(pixel.position) * 255U / (pixel.count - 1U));
 }
 
-LedStrip::Rgb SplitToneColor(const CatSection section)
+LedStrip::Rgb YkLedColor(const CatSection section)
 {
   switch (section) {
   case CatSection::kLeft:
@@ -162,7 +162,8 @@ esp_err_t LedStrip::Initialize()
 
   initialized_ = true;
   Play(LedEffect::kIdle);
-  ESP_LOGI(kTag, "cat perimeter strip initialized: gpio=%d brightness=%u", static_cast<int>(config_.gpio), config_.brightness);
+  ESP_LOGI(kTag, "cat perimeter strip initialized: gpio=%d brightness=%u", static_cast<int>(config_.gpio),
+           config_.brightness);
   return ESP_OK;
 }
 
@@ -322,14 +323,15 @@ esp_err_t LedStrip::StartTicker(const uint32_t interval_ms)
 void LedStrip::RenderFrame()
 {
   switch (effect_) {
+  case LedEffect::kNone:
   case LedEffect::kIdle:
     RenderIdle();
     break;
-  case LedEffect::kSplitTone:
-    RenderSplitTone();
+  case LedEffect::kYkLed:
+    RenderYkLed();
     break;
-  case LedEffect::kColorPulse:
-    RenderColorPulse();
+  case LedEffect::kTouch:
+    RenderTouch();
     break;
   case LedEffect::kFire:
     RenderFire();
@@ -344,20 +346,20 @@ void LedStrip::RenderIdle()
   ClearPixels();
 }
 
-void LedStrip::RenderSplitTone()
+void LedStrip::RenderYkLed()
 {
   for (const CatPixel &pixel : kCatPixels) {
-    SetPixel(pixel.index, SplitToneColor(pixel.section));
+    SetPixel(pixel.index, YkLedColor(pixel.section));
   }
 }
 
-void LedStrip::RenderColorPulse()
+void LedStrip::RenderTouch()
 {
   for (const CatPixel &pixel : kCatPixels) {
     const uint32_t offset = pixel.perimeter_offset * 256U / kCatLedCount;
     const uint8_t pulse = TriangleWave(frame_ * 15U + offset);
     const uint8_t flicker = TriangleWave(frame_ * 41U + pixel.position * 53U + offset / 2U);
-    const Rgb base = SplitToneColor(pixel.section);
+    const Rgb base = YkLedColor(pixel.section);
     const Rgb accent = Blend(kCyberCyan, kHotMagenta, pulse);
     const Rgb color = Blend(base, accent, static_cast<uint8_t>(72U + pulse / 2U));
     const uint8_t level = static_cast<uint8_t>(88U + pulse / 3U + flicker / 10U);
@@ -401,10 +403,11 @@ void LedStrip::RenderFire()
 bool LedStrip::IsAnimated(const LedEffect effect) const
 {
   switch (effect) {
+  case LedEffect::kNone:
   case LedEffect::kIdle:
-  case LedEffect::kSplitTone:
+  case LedEffect::kYkLed:
     return false;
-  case LedEffect::kColorPulse:
+  case LedEffect::kTouch:
   case LedEffect::kFire:
     return true;
   }
