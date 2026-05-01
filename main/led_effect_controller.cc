@@ -56,7 +56,18 @@ void LedEffectController::OnInFireChanged(const bool active)
     return;
   }
 
+#if CONFIG_WHISK_FIRE_MODE_TOGGLE
+  const bool rising_edge = active && !in_fire_signal_prev_;
+  in_fire_signal_prev_ = active;
+  if (rising_edge) {
+    in_fire_active_ = !in_fire_active_;
+  } else {
+    return;
+  }
+#else
   in_fire_active_ = active;
+#endif
+
   ApplyLocked();
 }
 

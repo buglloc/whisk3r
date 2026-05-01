@@ -31,6 +31,7 @@ private:
   bool yk_led_active_{false};
   bool touch_animation_active_{false};
   bool in_fire_active_{false};
+  bool in_fire_signal_prev_{false};
 };
 
 } // namespace WHISK

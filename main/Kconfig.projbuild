@@ -75,6 +75,25 @@ menu "Whisk3r Configuration"
                 Number of ADC samples per continuous conversion frame.
     endmenu
 
+    menu "Fire Effect"
+        choice WHISK_FIRE_MODE
+            prompt "Fire effect activation mode"
+            default WHISK_FIRE_MODE_TOGGLE
+            help
+                Controls how the InFire signal activates the fire LED effect.
+
+            config WHISK_FIRE_MODE_MOMENTARY
+                bool "Momentary"
+                help
+                    Fire effect is active only while the signal is active.
+
+            config WHISK_FIRE_MODE_TOGGLE
+                bool "Toggle"
+                help
+                    Each active signal toggles the fire effect on or off.
+        endchoice
+    endmenu
+
     menu "LED Strip"
         config WHISK_LED_STRIP_GPIO
             int "WS2812B data GPIO"
