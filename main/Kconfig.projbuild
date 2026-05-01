@@ -79,7 +79,7 @@ menu "Whisk3r Configuration"
         config WHISK_LED_STRIP_GPIO
             int "WS2812B data GPIO"
             range 0 48
-            default 8
+            default 9
             help
                 GPIO connected to the WS2812B LED strip data input.
 
